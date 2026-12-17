@@ -7,33 +7,58 @@
 <style>
   :root { --bg:#f4f6f8; --card:#fff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent2:#16a34a; --danger:#dc2626; --border:#e5e7eb; }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-  header{background:linear-gradient(90deg,#1e3a8a,#2563eb);color:#fff;padding:16px}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .3s}
+  header{background:linear-gradient(90deg,#1e3a8a,#2563eb);color:#fff;padding:16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.1)}
   header h1{margin:0;font-size:1.3rem}
   .stage-badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:.85rem;margin-top:6px}
-  main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+  main{max-width:1150px;margin:0 auto;padding:16px;display:grid;gap:16px}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;transition:transform .15s,box-shadow .15s}
+  .stat:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.05)}
   .stat .label{color:var(--muted);font-size:.8rem}
   .stat .value{font-size:1.25rem;font-weight:700;margin-top:4px}
   .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
   .panel h2{margin:0 0 10px;font-size:1.05rem}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  button{cursor:pointer;border:1px solid var(--border);background:#fff;padding:8px 12px;border-radius:8px;font-size:.9rem}
+  button{cursor:pointer;border:1px solid var(--border);background:#fff;padding:8px 12px;border-radius:8px;font-size:.9rem;transition:background .15s,transform .1s}
+  button:hover:not(:disabled){background:#f3f4f6}
+  button:active:not(:disabled){transform:scale(.98)}
   button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.primary:hover{background:#1d4ed8}
   button.green{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+  button.green:hover{background:#15803d}
   button.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+  button.danger:hover{background:#b91c1c}
   button:disabled{opacity:.5;cursor:not-allowed}
   table{width:100%;border-collapse:collapse;font-size:.88rem}
   th,td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left}
-  th{color:var(--muted);font-weight:600}
+  th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
   input,select{padding:7px 9px;border:1px solid var(--border);border-radius:8px;font-size:.9rem}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:760px){.grid2{grid-template-columns:1fr}}
-  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:999}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:999;max-width:90vw}
   .toast.show{opacity:1}
   .tag{display:inline-block;font-size:.75rem;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px}
   .muted{color:var(--muted)}
+
+  /* Визуал магазина и покупателей */
+  .world{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}
+  .shelf{flex:1;min-width:240px;background:#f9fafb;border:1px dashed var(--border);border-radius:12px;padding:12px}
+  .shelf h3{margin:0 0 8px;font-size:.95rem;color:var(--muted)}
+  .shelf-items{display:flex;gap:12px;flex-wrap:wrap;font-size:2rem}
+  .shelf-item{display:flex;flex-direction:column;align-items:center;transition:opacity .3s,transform .2s;cursor:default}
+  .shelf-item .stock{font-size:.75rem;color:var(--muted);margin-top:2px}
+  .shelf-item.out{opacity:.25;filter:grayscale(1)}
+  .shelf-item:hover{transform:translateY(-3px)}
+  .buyers{flex:1;min-width:200px;background:#eff6ff;border:1px dashed #bfdbfe;border-radius:12px;padding:12px}
+  .buyers h3{margin:0 0 8px;font-size:.95rem;color:#1e40af}
+  .buyers-list{font-size:1.8rem;display:flex;gap:6px;flex-wrap:wrap;min-height:38px;align-items:center}
+  .buyer{animation:pop .25s ease-out}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  .progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:8px}
+  .progress-bar{height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .4s ease}
+  .op-row{animation:slideIn .2s ease-out}
+  @keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -46,6 +71,7 @@
     <div class="row">
       <button id="btnNextDay">Прожить день</button>
       <button class="green" id="btnWeek">Прожить 7 дней</button>
+      <button class="danger" id="btnResetGame">Сброс игры</button>
     </div>
   </div>
 </header>
@@ -53,9 +79,26 @@
 <main>
   <section class="stats" id="stats"></section>
 
+  <!-- Визуальный мир -->
+  <section class="panel">
+    <h2>🏬 Магазин и покупатели</h2>
+    <div class="world">
+      <div class="shelf">
+        <h3>Полки</h3>
+        <div class="shelf-items" id="shelfItems"></div>
+      </div>
+      <div class="buyers">
+        <h3>Покупатели сегодня</h3>
+        <div class="buyers-list" id="buyersList"></div>
+        <div class="muted" style="font-size:.8rem;margin-top:6px;">Появляются после симуляции дня</div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="upgradePanel">
     <h2>Развитие бизнеса</h2>
     <div class="row" id="upgradeInfo"></div>
+    <div class="progress"><div class="progress-bar" id="upgradeBar"></div></div>
     <div class="row" style="margin-top:10px;" id="upgradeButtons"></div>
   </section>
 
@@ -70,10 +113,12 @@
           <option value="zero">Нет в наличии</option>
         </select>
       </div>
-      <table>
-        <thead><tr><th>Товар</th><th>Ост.</th><th>Цена</th><th>Действия</th></tr></thead>
-        <tbody id="productsTable"></tbody>
-      </table>
+      <div style="max-height:300px;overflow:auto;">
+        <table>
+          <thead><tr><th>Товар</th><th>Ост.</th><th>Цена</th><th>Действия</th></tr></thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
     </section>
 
     <section class="panel">
@@ -98,6 +143,15 @@
   </div>
 
   <section class="panel">
+    <h2>💰 Забрать деньги владельцу</h2>
+    <div class="row">
+      <input id="withdrawAmount" type="number" min="1" placeholder="Сумма" style="width:120px;">
+      <button class="danger" id="btnWithdraw">Забрать себе</button>
+      <span class="muted">В кассе: <b id="cashNow">0</b> ₽</span>
+    </div>
+  </section>
+
+  <section class="panel">
     <h2>📜 История операций</h2>
     <div class="row" style="margin-bottom:8px;">
       <input id="searchOps" placeholder="Поиск по операциям..." style="flex:1;min-width:180px;">
@@ -111,7 +165,7 @@
       </select>
       <select id="filterOpsShop"><option value="all">Все магазины</option></select>
     </div>
-    <div style="overflow-x:auto;">
+    <div style="max-height:360px;overflow:auto;">
       <table>
         <thead><tr><th>#</th><th>Тип</th><th>Магазин</th><th>Товар</th><th>Кол-во</th><th>Сумма</th><th>Остаток после</th><th>Деньги после</th></tr></thead>
         <tbody id="opsTable"></tbody>
@@ -146,11 +200,12 @@ function defaultState(){
     shops:[{id:1,name:'Ларёк №1',money:3000,stock:{bread:10,milk:8,sugar:0,coffee:0},prices:{bread:40,milk:65,sugar:55,coffee:180}}],
     currentShop:1,withdrewTotal:0,ops:[],autoRules:[],autoLog:[],
     salesHistory:{bread:0,milk:0,sugar:0,coffee:0},
-    adaptation:{bread:1,milk:1,sugar:1,coffee:1},nextOpId:1,nextShopId:2
+    adaptation:{bread:1,milk:1,sugar:1,coffee:1},nextOpId:1,nextShopId:2,
+    lastBuyers:0
   };
 }
 let state=loadState();
-function loadState(){try{const raw=localStorage.getItem(LS_KEY);if(raw)return JSON.parse(raw);}catch(e){}return defaultState();}
+function loadState(){try{const raw=localStorage.getItem(LS_KEY);if(raw){const s=JSON.parse(raw);if(!s.lastBuyers)s.lastBuyers=0;return s;}}catch(e){}return defaultState();}
 function saveState(){localStorage.setItem(LS_KEY,JSON.stringify(state));}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
 function getShop(id=state.currentShop){return state.shops.find(s=>s.id===id);}
@@ -177,6 +232,11 @@ function sell(shop,product,qty){
   state.salesHistory[product]=(state.salesHistory[product]||0)+qty;
   return true;
 }
+function withdraw(shop,amount){
+  if(amount<=0||shop.money<amount){toast('Некорректная сумма для вывода');return;}
+  shop.money-=amount;state.withdrewTotal+=amount;
+  addOp('withdraw',shop.id,null,0,-amount,null,shop.money,'Забрано владельцем');
+}
 function runAutomation(){
   const results=[];
   state.autoRules.forEach(rule=>{
@@ -200,8 +260,10 @@ function simulateDays(days){
   for(let d=0;d<days;d++){
     state.day++;
     const autoRes=runAutomation();autoRes.forEach(m=>msgs.push(m));
+    let dayBuyers=0;
     state.shops.forEach(shop=>{
       const numBuyers=2+Math.floor(Math.random()*4);
+      dayBuyers+=numBuyers;
       for(let i=0;i<numBuyers;i++){
         const prods=availableProducts().filter(p=>(shop.stock[p]||0)>0);
         if(!prods.length)continue;
@@ -213,6 +275,7 @@ function simulateDays(days){
         sell(shop,chosen,Math.min(qty,shop.stock[chosen]||0));
       }
     });
+    state.lastBuyers=dayBuyers;
     applyAdaptation();
   }
   saveState();render();
@@ -243,8 +306,11 @@ function openNewShop(){
   saveState();render();
 }
 function switchShop(id){state.currentShop=id;saveState();render();}
+function resetGame(){if(confirm('Сбросить весь прогресс?')){state=defaultState();saveState();render();toast('Игра сброшена');}}
+
 function render(){
-  renderHeader();renderStats();renderUpgrade();renderProducts();renderAuto();renderOps();renderReconcile();
+  renderHeader();renderStats();renderWorld();renderUpgrade();renderProducts();renderAuto();renderOps();renderReconcile();
+  document.getElementById('cashNow').textContent=currentShop().money.toLocaleString('ru-RU');
 }
 function renderHeader(){
   const st=STAGES[state.stage];
@@ -267,17 +333,45 @@ function renderStats(){
     <div class="stat"><div class="label">${s.label}</div><div class="value">${s.value}</div></div>
   `).join('');
 }
+function renderWorld(){
+  const shop=currentShop();
+  // Полки
+  const shelf=document.getElementById('shelfItems');
+  const avail=availableProducts();
+  shelf.innerHTML=avail.map(p=>{
+    const have=shop.stock[p]||0;
+    const out=have<=0?' out':'';
+    return `<div class="shelf-item${out}" title="${PRODUCTS[p].name}">
+      <span>${PRODUCTS[p].emoji}</span>
+      <span class="stock">${have} шт.</span>
+    </div>`;
+  }).join('');
+  // Покупатели
+  const buyers=document.getElementById('buyersList');
+  const n=state.lastBuyers||0;
+  const icons=['🧑‍💼','🧑‍🦳','👩','🧑','👨‍🦰','👩‍🦱'];
+  let html='';
+  for(let i=0;i<Math.min(n,12);i++){
+    html+=`<span class="buyer">${icons[i%icons.length]}</span>`;
+  }
+  buyers.innerHTML=html||`<span class="muted" style="font-size:.85rem;">Пока никого — нажми «Прожить день»</span>`;
+}
 function renderUpgrade(){
   const st=STAGES[state.stage];
+  const shop=currentShop();
   const info=document.getElementById('upgradeInfo');
   info.innerHTML='';
   const btns=document.getElementById('upgradeButtons');
   btns.innerHTML='';
+  const bar=document.getElementById('upgradeBar');
   if(st.next){
-    info.innerHTML+=`<span class="tag">Следующий этап: ${STAGES[st.next].emoji} ${STAGES[st.next].name}</span><span class="muted">Нужно накопить: ${st.need.toLocaleString('ru-RU')} ₽</span>`;
+    const pct=Math.min(100,Math.round(shop.money/st.need*100));
+    bar.style.width=pct+'%';
+    info.innerHTML+=`<span class="tag">Следующий этап: ${STAGES[st.next].emoji} ${STAGES[st.next].name}</span><span class="muted">Накоплено: ${shop.money.toLocaleString('ru-RU')} / ${st.need.toLocaleString('ru-RU')} ₽ (${pct}%)</span>`;
     const btn=document.createElement('button');btn.className='primary';btn.textContent=`Перейти на этап «${STAGES[st.next].name}»`;btn.onclick=upgradeStage;
     btns.appendChild(btn);
   } else {
+    bar.style.width='100%';
     info.innerHTML+=`<span class="tag">Максимальный этап достигнут</span>`;
   }
   if(state.stage!=='larek'){
@@ -359,7 +453,7 @@ function renderOps(){
   });
   document.getElementById('opsTable').innerHTML=ops.slice(0,200).map(o=>{
     const shop=getShop(o.shopId);
-    return `<tr>
+    return `<tr class="op-row">
       <td>${o.id}</td><td>${typeNames[o.type]||o.type}</td><td>${shop?shop.name:'-'}</td>
       <td>${o.product?PRODUCTS[o.product].name:'-'}</td><td>${o.qty??'-'}</td>
       <td style="color:${o.amount<0?'#dc2626':'#16a34a'}">${o.amount.toLocaleString('ru-RU')} ₽</td>
@@ -387,32 +481,4 @@ function renderReconcile(){
       <div><b>Фактически (кассы + забрано):</b> ${(totalAllShopsMoney+state.withdrewTotal).toLocaleString('ru-RU')} ₽</div>
     </div>
     <p class="muted" style="font-size:.85rem;margin-top:8px;">
-      Формула: старт + продажи − закупки − развитие − забор = остаток в кассах.
-      Забранные владельцем деньги учитываются отдельно и не смешиваются с кассой магазинов.
-      ${Math.abs(totalAllShopsMoney-(startMoney+sales+purchases+upgrades))<1?'✅ Итоги сходятся.':'⚠️ Возможны расхождения из-за округлений/нескольких магазинов.'}
-    </p>`;
-}
-document.getElementById('searchProducts').oninput=renderProducts;
-document.getElementById('filterStock').onchange=renderProducts;
-document.getElementById('searchOps').oninput=renderOps;
-document.getElementById('filterOpsType').onchange=renderOps;
-document.getElementById('filterOpsShop').onchange=renderOps;
-document.getElementById('btnAddAuto').onclick=()=>{
-  const product=document.getElementById('autoProduct').value;
-  const threshold=+document.getElementById('autoThreshold').value;
-  const qty=+document.getElementById('autoQty').value;
-  if(!product||qty<1||threshold<0){toast('Некорректные параметры правила');return;}
-  state.autoRules.push({shopId:currentShop().id,product,threshold,qty});
-  saveState();render();
-};
-document.getElementById('btnResetAdapt').onclick=()=>{
-  state.adaptation={bread:1,milk:1,sugar:1,coffee:1};
-  state.salesHistory={bread:0,milk:0,sugar:0,coffee:0};
-  saveState();render();toast('Адаптация сброшена');
-};
-document.getElementById('btnNextDay').onclick=()=>simulateDays(1);
-document.getElementById('btnWeek').onclick=()=>simulateDays(7);
-render();
-</script>
-</body>
-</html>
+      Формула: старт + продажи − закупки − развитие −
